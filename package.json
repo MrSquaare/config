@@ -13,13 +13,29 @@
   ],
   "type": "module",
   "exports": {
-    "./oxfmt": {
-      "types": "./dist/oxfmt.d.mts",
-      "default": "./dist/oxfmt.mjs"
+    "./oxfmt/base": {
+      "types": "./dist/oxfmt/base.d.mts",
+      "default": "./dist/oxfmt/base.mjs"
     },
-    "./oxlint": {
-      "types": "./dist/oxlint.d.mts",
-      "default": "./dist/oxlint.mjs"
+    "./oxlint/base": {
+      "types": "./dist/oxlint/base.d.mts",
+      "default": "./dist/oxlint/base.mjs"
+    },
+    "./oxlint/react": {
+      "types": "./dist/oxlint/react.d.mts",
+      "default": "./dist/oxlint/react.mjs"
+    },
+    "./oxlint/storybook": {
+      "types": "./dist/oxlint/storybook.d.mts",
+      "default": "./dist/oxlint/storybook.mjs"
+    },
+    "./oxlint/tanstack-router": {
+      "types": "./dist/oxlint/tanstack-router.d.mts",
+      "default": "./dist/oxlint/tanstack-router.mjs"
+    },
+    "./oxlint/vitest": {
+      "types": "./dist/oxlint/vitest.d.mts",
+      "default": "./dist/oxlint/vitest.mjs"
     },
     "./tsconfig/base": "./tsconfig/base.json",
     "./tsconfig/react": "./tsconfig/react.json"
@@ -35,14 +51,14 @@
   },
   "dependencies": {
     "@stylistic/eslint-plugin": "^6.1.2",
-    "@tanstack/eslint-plugin-router": "^1.163.1",
-    "eslint-plugin-perfectionist": "^5.15.0",
-    "eslint-plugin-storybook": "^11.1.2"
+    "eslint-plugin-perfectionist": "^5.15.0"
   },
   "devDependencies": {
     "@changesets/changelog-github": "2.0.1",
     "@changesets/cli": "3.2.0",
+    "@tanstack/eslint-plugin-router": "1.163.1",
     "@types/node": "26.6.12",
+    "eslint-plugin-storybook": "11.1.2",
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
@@ -51,12 +67,20 @@
     "typescript": "6.0.3"
   },
   "peerDependencies": {
+    "@tanstack/eslint-plugin-router": "^1.163.1",
+    "eslint-plugin-storybook": "^11.1.2",
     "oxfmt": ">=0.85.0",
     "oxlint": "^1.100.0",
     "oxlint-tsgolint": "^7.1.2000",
     "typescript": ">=6.0.0"
   },
   "peerDependenciesMeta": {
+    "@tanstack/eslint-plugin-router": {
+      "optional": true
+    },
+    "eslint-plugin-storybook": {
+      "optional": true
+    },
     "typescript": {
       "optional": true
     }

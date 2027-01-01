@@ -1,6 +1,6 @@
 import { defineConfig } from "oxfmt";
 
-import { base } from "./src/oxfmt/index.ts";
+import { base } from "./src/oxfmt/base.ts";
 
 export default defineConfig({
   ...base,

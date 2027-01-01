@@ -19,7 +19,7 @@ Shared Oxlint, Oxfmt, and TypeScript configurations
 
 ## About
 
-The lint, format, and TypeScript configurations shared by the projects of MrSquaare. The package installs the lint plugins that it uses.
+The lint, format, and TypeScript configurations shared by the projects of MrSquaare.
 
 ### Built with
 
@@ -50,7 +50,8 @@ Extend `base`, then the configurations of the tools that the project uses:
 
 ```ts
 // oxlint.config.ts
-import { base, react } from "@mrsquaare/config/oxlint";
+import { base } from "@mrsquaare/config/oxlint/base";
+import { react } from "@mrsquaare/config/oxlint/react";
 import { defineConfig } from "oxlint";
 
 export default defineConfig({
@@ -62,19 +63,19 @@ export default defineConfig({
 
 Keep `plugins: []`: without it, Oxlint adds its default plugins.
 
-| Configuration    | Description                                 |
-| ---------------- | ------------------------------------------- |
-| `base`           | Rules for every TypeScript project          |
-| `react`          | Rules for React components and their markup |
-| `storybook`      | Rules for Storybook stories and settings    |
-| `tanstackRouter` | Rules for TanStack Router routes            |
-| `vitest`         | Rules for Vitest tests                      |
+| Configuration    | Import                                     | Plugin to install                | Description                                 |
+| ---------------- | ------------------------------------------ | -------------------------------- | ------------------------------------------- |
+| `base`           | `@mrsquaare/config/oxlint/base`            |                                  | Rules for every TypeScript project          |
+| `react`          | `@mrsquaare/config/oxlint/react`           |                                  | Rules for React components and their markup |
+| `storybook`      | `@mrsquaare/config/oxlint/storybook`       | `eslint-plugin-storybook`        | Rules for Storybook stories and settings    |
+| `tanstackRouter` | `@mrsquaare/config/oxlint/tanstack-router` | `@tanstack/eslint-plugin-router` | Rules for TanStack Router routes            |
+| `vitest`         | `@mrsquaare/config/oxlint/vitest`          |                                  | Rules for Vitest tests                      |
 
 ### Oxfmt
 
 ```ts
 // oxfmt.config.ts
-import { base } from "@mrsquaare/config/oxfmt";
+import { base } from "@mrsquaare/config/oxfmt/base";
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({

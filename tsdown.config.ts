@@ -3,6 +3,6 @@ import { defineConfig } from "tsdown";
 export default defineConfig({
   clean: true,
   dts: true,
-  entry: { oxfmt: "src/oxfmt/index.ts", oxlint: "src/oxlint/index.ts" },
+  entry: ["src/oxfmt/*.ts", "src/oxlint/*.ts"],
   format: "esm",
 });
