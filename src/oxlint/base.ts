@@ -57,7 +57,7 @@ export const base = {
     "eslint/no-array-constructor": "error",
     "eslint/no-case-declarations": "error",
     "eslint/no-empty": "error",
-    "eslint/no-fallthrough": "error",
+    "eslint/no-fallthrough": ["error", { allowEmptyCase: true }],
     "eslint/no-param-reassign": "error",
     "eslint/no-prototype-builtins": "error",
     "eslint/no-redeclare": "error",
