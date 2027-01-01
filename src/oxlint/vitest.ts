@@ -8,6 +8,7 @@ export const vitest = {
       files: ["**/*.test.{ts,tsx}"],
       rules: {
         "typescript/no-unsafe-type-assertion": "off",
+        "typescript/unbound-method": "off",
       },
     },
   ],
