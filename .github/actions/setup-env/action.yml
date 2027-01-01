@@ -1,0 +1,25 @@
+name: Setup environment
+description: Setup environment
+
+inputs:
+  cache:
+    description: Whether to restore and save the pnpm store cache
+    required: false
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Corepack
+      shell: bash
+      run: npm install --global corepack@0.37.0 && corepack enable pnpm
+
+    - name: Setup Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile

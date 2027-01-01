@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+
+# pnpm
+.pnpm-store/
+
+# Build & test outputs
+dist/
+coverage/
+
+# Logs
+*.log
+
+# Environment
+.env*
+!.env.example
+
+# Editors & IDEs
+.idea/
+.vscode/
+
+# OS
+.DS_Store

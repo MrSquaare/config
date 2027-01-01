@@ -1,0 +1,65 @@
+{
+  "name": "@mrsquaare/config",
+  "version": "0.1.0",
+  "description": "Shared Oxlint, Oxfmt, and TypeScript configurations",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrSquaare/config.git"
+  },
+  "files": [
+    "dist",
+    "tsconfig"
+  ],
+  "type": "module",
+  "exports": {
+    "./oxfmt": {
+      "types": "./dist/oxfmt.d.mts",
+      "default": "./dist/oxfmt.mjs"
+    },
+    "./oxlint": {
+      "types": "./dist/oxlint.d.mts",
+      "default": "./dist/oxlint.mjs"
+    },
+    "./tsconfig/base": "./tsconfig/base.json",
+    "./tsconfig/react": "./tsconfig/react.json"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc",
+    "lint": "oxlint && oxfmt --check",
+    "lint:fix": "oxlint --fix && oxfmt",
+    "deps:update": "taze",
+    "deps:upgrade": "taze -w",
+    "ci:version": "changeset version && pnpm install --no-frozen-lockfile"
+  },
+  "dependencies": {
+    "@stylistic/eslint-plugin": "^6.1.2",
+    "@tanstack/eslint-plugin-router": "^1.163.1",
+    "eslint-plugin-perfectionist": "^5.15.0",
+    "eslint-plugin-storybook": "^11.1.2"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "2.0.1",
+    "@changesets/cli": "3.2.0",
+    "@types/node": "26.6.12",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "taze": "21.4.0",
+    "tsdown": "0.23.13",
+    "typescript": "6.0.3"
+  },
+  "peerDependencies": {
+    "oxfmt": ">=0.85.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": ">=6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "packageManager": "pnpm@12.31.0"
+}
